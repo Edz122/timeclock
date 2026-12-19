@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1f3864">
+<title>MCM Time Clock – Live Scan</title>
+<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>MCM Time Clock <span style="font-size:11px;opacity:.7">Live scan</span></h1>
+  <button id="btnSettings">Settings</button>
+</header>
+<main>
+  <section id="setup" class="card hidden">
+    <h2>Set up this phone</h2>
+    <label>Scanner PIN</label>
+    <input id="pinInput" type="password" inputmode="numeric" autocomplete="off">
+    <label style="margin-top:10px">Device name (e.g. Site phone – Ahmed)</label>
+    <input id="deviceInput" type="text" maxlength="40">
+    <div style="margin-top:12px" class="row"><button class="btn" id="btnSave" style="flex:1">Start</button></div>
+    <p id="setupMsg" class="muted"></p>
+  </section>
+
+  <section id="app" class="hidden">
+    <div class="card">
+      <input id="projSearch" type="search" placeholder="🔍 Search project – code, name or client" autocomplete="off" style="margin-bottom:8px">
+      <select id="project"></select>
+      <div id="proj"></div>
+    </div>
+
+    <div id="camWrap">
+      <video id="video" playsinline muted autoplay></video>
+      <div id="aim"></div>
+      <div id="flash"><div class="big" id="fBig"></div><div class="name" id="fName"></div><div class="sub" id="fSub"></div></div>
+    </div>
+    <div class="row" style="margin:8px 0">
+      <button class="btn ghost" id="btnCam" style="flex:1">Start camera</button>
+      <button class="btn ghost" id="btnFlip">Switch camera</button>
+    </div>
+    <div id="status"><span id="net">Online</span><span id="count"></span><span id="pending"></span></div>
+
+    <div class="card">
+      <label>No badge? Type Emp ID / QID / passport no.</label>
+      <form class="row" id="manualForm">
+        <input id="manual" type="text" autocomplete="off" autocapitalize="characters" placeholder="e.g. MC2048">
+        <button class="btn" type="submit">Submit</button>
+      </form>
+    </div>
+
+    <div class="card">
+      <h2>Scanned on this phone</h2>
+      <ul id="recent"></ul>
+    </div>
+  </section>
+</main>
+
+<script src="a.js"></script>
+<script src="b.js"></script>
+</body>
+</html>
